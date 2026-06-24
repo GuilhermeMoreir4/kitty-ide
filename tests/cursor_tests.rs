@@ -1,4 +1,4 @@
-use kitty::editor::Cursor;
+use forja::editor::Cursor;
 
 fn line_len(lens: &[usize]) -> impl Fn(usize) -> usize + '_ {
     |row| lens.get(row).copied().unwrap_or(0)

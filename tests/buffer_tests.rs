@@ -2,7 +2,7 @@ use std::io::Write;
 use tempfile::NamedTempFile;
 
 // Pull in the editor module from the crate
-use kitty::editor::Buffer;
+use forja::editor::Buffer;
 
 #[test]
 fn test_new_buffer_has_one_empty_line() {

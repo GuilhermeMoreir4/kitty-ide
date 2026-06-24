@@ -1,6 +1,6 @@
-use kitty::app;
-use kitty::ui;
-use kitty::input;
+use forja::app;
+use forja::ui;
+use forja::input;
 
 use crossterm::event::{self, Event};
 use crossterm::execute;
