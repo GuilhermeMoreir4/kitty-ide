@@ -1,4 +1,4 @@
-# kitty — Regras para Agentes Claude
+# forja — Regras para Agentes Claude
 
 Este arquivo define as regras obrigatórias para qualquer agente que trabalhe neste projeto.
 
@@ -17,6 +17,19 @@ Este arquivo define as regras obrigatórias para qualquer agente que trabalhe ne
 - Manter tempo de startup abaixo de **200ms**
 - Commits seguem **Conventional Commits**: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`
 - Não se adicionar como co-author nos commits
+
+## Visual — padrão obrigatório
+
+O forja deve ter visual rico inspirado no **Oh-My-Zsh**. Essa é uma prioridade de produto, não detalhe.
+
+- Usar **Nerd Font / Powerline symbols** em barras e separadores: ``, ``, `▶`, ``, ``, ``
+- Paleta de cores consistente e com contraste — nunca plain/sem cor
+- Status bar e title bar com ícones e separadores visuais (estilo powerline)
+- Cada painel deve ter identidade visual clara (borda, cor de fundo ou separador)
+- Nunca usar texto puro onde um símbolo comunica melhor
+- Se adicionar um widget novo, ele deve combinar com o estilo geral
+
+Referência de estilo: Oh-My-Zsh com tema Powerlevel10k.
 
 ## O que não fazer
 
