@@ -1,0 +1,16 @@
+[package]
+name = "kitty"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "kitty"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30.2"
+crossterm = "0.28"
+unicode-width = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
