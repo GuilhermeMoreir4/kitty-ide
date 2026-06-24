@@ -1,6 +1,6 @@
 use forja::app;
-use forja::ui;
 use forja::input;
+use forja::ui;
 
 use crossterm::event::{self, Event};
 use crossterm::execute;
@@ -10,6 +10,7 @@ use crossterm::terminal::{
 use ratatui::backend::CrosstermBackend;
 use ratatui::Terminal;
 use std::io;
+use std::time::Duration;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let file_path = std::env::args().nth(1);
@@ -31,15 +32,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 fn run_loop(
-    terminal: &mut ratatui::Terminal<CrosstermBackend<io::Stdout>>,
+    terminal: &mut Terminal<CrosstermBackend<io::Stdout>>,
     app: &mut app::App,
 ) -> Result<(), Box<dyn std::error::Error>> {
     loop {
+        // Drain pending terminal output before rendering
+        if let Some(ref mut tp) = app.terminal_pane {
+            tp.process_pending();
+        }
+
         terminal.draw(|f| ui::render(f, app))?;
 
-        if let Event::Key(key) = event::read()? {
-            let action = input::handle_key(key);
-            app.handle_action(action);
+        // Short poll so terminal output is responsive
+        if event::poll(Duration::from_millis(16))? {
+            if let Event::Key(key) = event::read()? {
+                let palette_open = app.palette.is_some();
+                let action = input::handle_key(key, &app.focus, palette_open);
+                app.handle_action(action);
+            }
         }
 
         if app.quit {
